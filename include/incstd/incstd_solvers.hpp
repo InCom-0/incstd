@@ -2,6 +2,7 @@
 
 #include <incstd/solvers/directions.hpp>
 #include <incstd/solvers/explorers.hpp>
+#include <incstd/solvers/graph.hpp>
 #include <incstd/solvers/packers.hpp>
 #include <incstd/solvers/pathfinders.hpp>
 #include <incstd/solvers/polygons.hpp>

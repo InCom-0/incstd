@@ -18,7 +18,6 @@ public:
     URISyntaxException(std::string_view message, std::string_view uri);
 };
 
-// TODO: Move this class into incstd after some experience with it
 class URI {
 public:
     using QueryParameters = std::vector<std::pair<std::string, std::string>>;
