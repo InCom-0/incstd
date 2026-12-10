@@ -17,6 +17,8 @@ option(INCSTD_BUILD_TESTS "Enables gtest and building of test binaries" ${PROJEC
 option(INCSTD_BUILD_BENCHMARKS "Enables nanobench and building of benchmark binaries" ${PROJECT_IS_TOP_LEVEL})
 option(INCSTD_BUILD_DEMOS "Build demo executables" ${PROJECT_IS_TOP_LEVEL})
 
+option(INCSTD_PRIVPEEK_FORCE_TRICK_BACKEND "Force using trick backend even when C++26 reflection is available" OFF)
+
 #####################################################################
 ### Platform specifics + hacks ###
 #####################################################################
@@ -46,7 +48,16 @@ target_sources(incstd
 
 include(CMake_dependencies.cmake) ### Loads and declares the requires external libraries using CMake's FetchContent.
 
-target_compile_definitions(incstd INTERFACE ${INCSTD_MDSPAN_PROVIDER_DEFINE})
+set(INCSTD_PRIVPEEK_FORCE_TRICK_BACKEND_DEFINE "")
+if(INCSTD_PRIVPEEK_FORCE_TRICK_BACKEND)
+	set(INCSTD_PRIVPEEK_FORCE_TRICK_BACKEND_DEFINE "INCSTD_PRIVPEEK_FORCE_TRICK_BACKEND")
+endif()
+
+target_compile_definitions(incstd
+	INTERFACE
+		${INCSTD_MDSPAN_PROVIDER_DEFINE}
+		${INCSTD_PRIVPEEK_FORCE_TRICK_BACKEND_DEFINE}
+)
 if(TARGET mdspan::mdspan)
 	target_link_libraries(incstd INTERFACE mdspan::mdspan)
 endif()
